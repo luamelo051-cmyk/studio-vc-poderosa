@@ -1,0 +1,628 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Studio VC Poderosa - Cílios, Sobrancelhas e Micropigmentação</title>
+    <link href="https://fonts.googleapis.com/css2?family=Playfair+Display:wght@700&family=Poppins:wght@300;400;500;600&display=swap" rel="stylesheet">
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            font-family: 'Poppins', sans-serif;
+            line-height: 1.8;
+            color: #2c2c2c;
+            background: #fafafa;
+            letter-spacing: 0.3px;
+        }
+
+        /* Cores do branding - Tons de Rosa Elegante */
+        :root {
+            --rosa-primaria: #D4547C;
+            --rosa-claro: #E8A3B8;
+            --rosa-muito-claro: #F5E6ED;
+            --rosa-escuro: #9D3B54;
+            --ouro: #C9A961;
+            --ouro-claro: #E8D5B7;
+            --cinza-claro: #F8F6F3;
+            --cinza-medio: #E8E6E1;
+            --branco: #FFFFFF;
+            --texto-escuro: #2c2c2c;
+        }
+
+        /* Header/Hero */
+        header {
+            background: linear-gradient(135deg, #fafafa 0%, var(--rosa-muito-claro) 100%);
+            color: var(--texto-escuro);
+            padding: 80px 20px 100px;
+            text-align: center;
+            position: relative;
+            overflow: hidden;
+        }
+
+        header::before {
+            content: '';
+            position: absolute;
+            top: -100px;
+            right: -50px;
+            width: 400px;
+            height: 400px;
+            background: radial-gradient(circle, var(--rosa-claro) 0%, transparent 70%);
+            opacity: 0.15;
+            border-radius: 50%;
+        }
+
+        header::after {
+            content: '';
+            position: absolute;
+            bottom: -50px;
+            left: -100px;
+            width: 300px;
+            height: 300px;
+            background: radial-gradient(circle, var(--ouro) 0%, transparent 70%);
+            opacity: 0.08;
+            border-radius: 50%;
+        }
+
+        header h1 {
+            font-family: 'Playfair Display', serif;
+            font-size: 3.5em;
+            margin-bottom: 15px;
+            position: relative;
+            z-index: 1;
+            color: var(--rosa-primaria);
+            font-weight: 700;
+            letter-spacing: 1px;
+        }
+
+        header .subtitle {
+            font-size: 1.3em;
+            margin-bottom: 40px;
+            position: relative;
+            z-index: 1;
+            color: var(--rosa-escuro);
+            font-weight: 300;
+            letter-spacing: 2px;
+        }
+
+        .tagline {
+            display: inline-block;
+            font-size: 0.95em;
+            color: var(--ouro);
+            margin-bottom: 30px;
+            font-weight: 600;
+            letter-spacing: 1.5px;
+            text-transform: uppercase;
+            position: relative;
+            z-index: 1;
+        }
+
+        .cta-button {
+            display: inline-block;
+            background: var(--rosa-primaria);
+            color: white;
+            padding: 16px 45px;
+            font-size: 1em;
+            font-weight: 600;
+            border: none;
+            border-radius: 50px;
+            cursor: pointer;
+            transition: all 0.4s cubic-bezier(0.25, 0.46, 0.45, 0.94);
+            text-decoration: none;
+            box-shadow: 0 8px 25px rgba(212, 84, 124, 0.25);
+            position: relative;
+            z-index: 1;
+            letter-spacing: 0.5px;
+        }
+
+        .cta-button:hover {
+            background: var(--rosa-escuro);
+            transform: translateY(-3px);
+            box-shadow: 0 12px 35px rgba(212, 84, 124, 0.35);
+        }
+
+        .cta-button:active {
+            transform: translateY(-1px);
+        }
+
+        /* Seção de Localização */
+        .location-info {
+            background: linear-gradient(90deg, var(--rosa-muito-claro) 0%, var(--ouro-claro) 100%);
+            padding: 25px 20px;
+            text-align: center;
+            font-size: 0.95em;
+            color: var(--rosa-escuro);
+            font-weight: 500;
+            letter-spacing: 0.5px;
+        }
+
+        .location-info strong {
+            color: var(--rosa-primaria);
+            font-weight: 600;
+        }
+
+        /* Container Principal */
+        .container {
+            max-width: 1200px;
+            margin: 0 auto;
+            padding: 0 20px;
+        }
+
+        /* Seção de Serviços */
+        .services-section {
+            padding: 100px 20px;
+            background: white;
+        }
+
+        .services-section h2 {
+            text-align: center;
+            font-family: 'Playfair Display', serif;
+            font-size: 2.8em;
+            margin-bottom: 20px;
+            color: var(--rosa-primaria);
+            position: relative;
+            padding-bottom: 20px;
+            font-weight: 700;
+            letter-spacing: 0.5px;
+        }
+
+        .services-section h2::after {
+            content: '';
+            position: absolute;
+            bottom: 0;
+            left: 50%;
+            transform: translateX(-50%);
+            width: 80px;
+            height: 2px;
+            background: linear-gradient(90deg, transparent, var(--ouro), transparent);
+            border-radius: 2px;
+        }
+
+        .section-subtitle {
+            text-align: center;
+            color: var(--rosa-claro);
+            font-size: 1em;
+            margin-bottom: 50px;
+            font-weight: 300;
+            letter-spacing: 1px;
+        }
+
+        .services-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(320px, 1fr));
+            gap: 40px;
+            margin-bottom: 40px;
+        }
+
+        .service-card {
+            background: var(--cinza-claro);
+            padding: 40px;
+            border-radius: 12px;
+            box-shadow: 0 4px 20px rgba(0, 0, 0, 0.06);
+            transition: all 0.4s cubic-bezier(0.25, 0.46, 0.45, 0.94);
+            border: 1px solid var(--cinza-medio);
+            position: relative;
+            overflow: hidden;
+        }
+
+        .service-card::before {
+            content: '';
+            position: absolute;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 3px;
+            background: linear-gradient(90deg, var(--rosa-primaria), var(--ouro));
+        }
+
+        .service-card:hover {
+            transform: translateY(-8px);
+            box-shadow: 0 12px 40px rgba(212, 84, 124, 0.15);
+        }
+
+        .service-card h3 {
+            color: var(--rosa-primaria);
+            margin-bottom: 25px;
+            font-size: 1.4em;
+            font-weight: 600;
+            letter-spacing: 0.5px;
+        }
+
+        .service-item {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            padding: 12px 0;
+            border-bottom: 1px solid rgba(212, 84, 124, 0.08);
+            transition: all 0.3s ease;
+        }
+
+        .service-item:hover {
+            padding-left: 5px;
+        }
+
+        .service-item:last-child {
+            border-bottom: none;
+        }
+
+        .service-name {
+            font-weight: 500;
+            color: var(--texto-escuro);
+            font-size: 0.95em;
+            letter-spacing: 0.3px;
+        }
+
+        .service-price {
+            color: var(--rosa-primaria);
+            font-weight: 600;
+            font-size: 1.05em;
+        }
+
+        /* Seção de Destaques */
+        .highlights-section {
+            background: linear-gradient(135deg, var(--rosa-primaria) 0%, var(--rosa-escuro) 100%);
+            color: white;
+            padding: 100px 20px;
+            text-align: center;
+            position: relative;
+            overflow: hidden;
+        }
+
+        .highlights-section::before {
+            content: '';
+            position: absolute;
+            top: -50%;
+            right: -10%;
+            width: 500px;
+            height: 500px;
+            background: radial-gradient(circle, rgba(255, 255, 255, 0.05) 0%, transparent 70%);
+            border-radius: 50%;
+        }
+
+        .highlights-section h2 {
+            font-family: 'Playfair Display', serif;
+            font-size: 2.8em;
+            margin-bottom: 15px;
+            position: relative;
+            z-index: 1;
+            font-weight: 700;
+            letter-spacing: 0.5px;
+        }
+
+        .highlights-subtitle {
+            font-size: 1em;
+            margin-bottom: 50px;
+            position: relative;
+            z-index: 1;
+            opacity: 0.95;
+            font-weight: 300;
+            letter-spacing: 1px;
+        }
+
+        .highlights-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
+            gap: 35px;
+            position: relative;
+            z-index: 1;
+        }
+
+        .highlight-card {
+            background: rgba(255, 255, 255, 0.08);
+            padding: 40px;
+            border-radius: 12px;
+            backdrop-filter: blur(10px);
+            border: 1px solid rgba(255, 255, 255, 0.15);
+            transition: all 0.4s ease;
+        }
+
+        .highlight-card:hover {
+            background: rgba(255, 255, 255, 0.12);
+            border-color: rgba(255, 255, 255, 0.25);
+            transform: translateY(-5px);
+        }
+
+        .highlight-card h3 {
+            font-size: 1.5em;
+            margin-bottom: 15px;
+            font-weight: 600;
+            letter-spacing: 0.5px;
+        }
+
+        .highlight-card p {
+            font-size: 0.95em;
+            opacity: 0.9;
+            line-height: 1.8;
+            font-weight: 300;
+            letter-spacing: 0.3px;
+        }
+
+        /* Seção de CTA Final */
+        .final-cta {
+            background: linear-gradient(135deg, var(--cinza-claro) 0%, white 100%);
+            padding: 100px 20px;
+            text-align: center;
+        }
+
+        .final-cta h2 {
+            font-family: 'Playfair Display', serif;
+            color: var(--rosa-primaria);
+            font-size: 2.8em;
+            margin-bottom: 20px;
+            font-weight: 700;
+            letter-spacing: 0.5px;
+        }
+
+        .final-cta p {
+            font-size: 1.1em;
+            color: var(--rosa-claro);
+            margin-bottom: 40px;
+            font-weight: 300;
+            letter-spacing: 0.5px;
+        }
+
+        .cta-button-large {
+            display: inline-block;
+            background: linear-gradient(135deg, var(--rosa-primaria) 0%, var(--rosa-escuro) 100%);
+            color: white;
+            padding: 18px 55px;
+            font-size: 1.05em;
+            font-weight: 600;
+            border: none;
+            border-radius: 50px;
+            cursor: pointer;
+            transition: all 0.4s cubic-bezier(0.25, 0.46, 0.45, 0.94);
+            text-decoration: none;
+            box-shadow: 0 10px 30px rgba(212, 84, 124, 0.3);
+            letter-spacing: 0.5px;
+        }
+
+        .cta-button-large:hover {
+            transform: translateY(-3px);
+            box-shadow: 0 15px 45px rgba(212, 84, 124, 0.4);
+        }
+
+        /* Footer */
+        footer {
+            background: linear-gradient(135deg, #2c2c2c 0%, #1a1a1a 100%);
+            color: white;
+            text-align: center;
+            padding: 50px 20px;
+            font-size: 0.9em;
+        }
+
+        footer p {
+            margin: 12px 0;
+            font-weight: 300;
+            letter-spacing: 0.3px;
+        }
+
+        footer strong {
+            font-weight: 600;
+            letter-spacing: 0.5px;
+        }
+
+        .whatsapp-link {
+            color: var(--ouro);
+            text-decoration: none;
+            font-weight: 600;
+            transition: all 0.3s ease;
+        }
+
+        .whatsapp-link:hover {
+            color: var(--ouro-claro);
+            text-decoration: underline;
+        }
+
+        /* Responsividade */
+        @media (max-width: 768px) {
+            header {
+                padding: 60px 20px 80px;
+            }
+
+            header h1 {
+                font-size: 2.2em;
+            }
+
+            header .subtitle {
+                font-size: 1.1em;
+            }
+
+            .services-grid {
+                grid-template-columns: 1fr;
+                gap: 30px;
+            }
+
+            .highlights-grid {
+                grid-template-columns: 1fr;
+            }
+
+            .cta-button, .cta-button-large {
+                padding: 14px 35px;
+                font-size: 0.95em;
+            }
+
+            .services-section h2,
+            .highlights-section h2,
+            .final-cta h2 {
+                font-size: 2em;
+            }
+        }
+
+        /* Animação de entrada */
+        @keyframes fadeInUp {
+            from {
+                opacity: 0;
+                transform: translateY(40px);
+            }
+            to {
+                opacity: 1;
+                transform: translateY(0);
+            }
+        }
+
+        .service-card, .highlight-card {
+            animation: fadeInUp 0.6s ease-out forwards;
+            opacity: 0;
+        }
+
+        .service-card:nth-child(1) { animation-delay: 0.1s; }
+        .service-card:nth-child(2) { animation-delay: 0.2s; }
+        .service-card:nth-child(3) { animation-delay: 0.3s; }
+
+        .highlight-card:nth-child(1) { animation-delay: 0.1s; }
+        .highlight-card:nth-child(2) { animation-delay: 0.2s; }
+        .highlight-card:nth-child(3) { animation-delay: 0.3s; }
+    </style>
+</head>
+<body>
+    <!-- Header/Hero -->
+    <header>
+        <div class="tagline">✨ Beleza com Excelência ✨</div>
+        <h1>Studio VC Poderosa</h1>
+        <p class="subtitle">Seu Olhar é Seu Cartão de Visitas</p>
+        <a href="https://wa.me/5511976591193?text=Olá!%20Gostaria%20de%20agendar%20um%20serviço%20no%20Studio%20VC%20Poderosa" class="cta-button">
+            Agendar Agora
+        </a>
+    </header>
+
+    <div class="location-info">
+        <strong>📍 Localização:</strong> Rua Parelhas, 56A — São Paulo, SP
+    </div>
+
+    <!-- Seção de Serviços -->
+    <section class="services-section">
+        <div class="container">
+            <h2>Nossos Serviços</h2>
+            <p class="section-subtitle">Experiências personalizadas para realçar sua beleza natural</p>
+            
+            <div class="services-grid">
+                <!-- Sobrancelhas -->
+                <div class="service-card">
+                    <h3>Sobrancelhas</h3>
+                    <div class="service-item">
+                        <span class="service-name">Design Personalizado</span>
+                        <span class="service-price">R$ 45</span>
+                    </div>
+                    <div class="service-item">
+                        <span class="service-name">Design com Henna</span>
+                        <span class="service-price">R$ 60</span>
+                    </div>
+                    <div class="service-item">
+                        <span class="service-name">Brow Lamination</span>
+                        <span class="service-price">R$ 120</span>
+                    </div>
+                    <div class="service-item">
+                        <span class="service-name">Tintura</span>
+                        <span class="service-price">R$ 80</span>
+                    </div>
+                </div>
+
+                <!-- Cílios -->
+                <div class="service-card">
+                    <h3>Cílios</h3>
+                    <div class="service-item">
+                        <span class="service-name">Fio a Fio</span>
+                        <span class="service-price">R$ 120</span>
+                    </div>
+                    <div class="service-item">
+                        <span class="service-name">Volume Brasileiro</span>
+                        <span class="service-price">R$ 145</span>
+                    </div>
+                    <div class="service-item">
+                        <span class="service-name">Mega Brasileiro</span>
+                        <span class="service-price">R$ 160</span>
+                    </div>
+                    <div class="service-item">
+                        <span class="service-name">Volume Brow</span>
+                        <span class="service-price">R$ 145</span>
+                    </div>
+                    <div class="service-item">
+                        <span class="service-name">Volume Borboleta</span>
+                        <span class="service-price">R$ 150</span>
+                    </div>
+                    <div class="service-item">
+                        <span class="service-name">Volume Luxo</span>
+                        <span class="service-price">R$ 165</span>
+                    </div>
+                    <div class="service-item">
+                        <span class="service-name">Russo</span>
+                        <span class="service-price">R$ 180</span>
+                    </div>
+                    <div class="service-item">
+                        <span class="service-name">Mega Volume</span>
+                        <span class="service-price">R$ 190</span>
+                    </div>
+                    <div class="service-item">
+                        <span class="service-name">Fox</span>
+                        <span class="service-price">R$ 200</span>
+                    </div>
+                </div>
+
+                <!-- Micropigmentação -->
+                <div class="service-card">
+                    <h3>Micropigmentação</h3>
+                    <div class="service-item">
+                        <span class="service-name">Fio a Fio</span>
+                        <span class="service-price">R$ 300</span>
+                    </div>
+                    <div class="service-item">
+                        <span class="service-name">Shadow Light</span>
+                        <span class="service-price">R$ 380</span>
+                    </div>
+                    <div class="service-item">
+                        <span class="service-name">Shadowline</span>
+                        <span class="service-price">R$ 420</span>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Seção de Destaques -->
+    <section class="highlights-section">
+        <div class="container">
+            <h2>Por Que Escolher Studio VC Poderosa?</h2>
+            <p class="highlights-subtitle">Qualidade, profissionalismo e cuidado em cada detalhe</p>
+            
+            <div class="highlights-grid">
+                <div class="highlight-card">
+                    <h3>Andressinha</h3>
+                    <p>Treinada com técnicas avançadas e materiais de excelência</p>
+                </div>
+                <div class="highlight-card">
+                    <h3>Qualidade Premium</h3>
+                    <p>Resultados naturais e duradouros que realçam sua beleza</p>
+                </div>
+                <div class="highlight-card">
+                    <h3>Acolhimento</h3>
+                    <p>Atendimento pensado para valorizar sua autoestima e bem-estar</p>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- CTA Final -->
+    <section class="final-cta">
+        <div class="container">
+            <h2>Transforme Seu Olhar</h2>
+            <p>Agende seu atendimento e descubra o poder de se sentir poderosa</p>
+            <a href="https://wa.me/5511976591193?text=Olá!%20Gostaria%20de%20agendar%20um%20serviço%20no%20Studio%20VC%20Poderosa" class="cta-button-large">
+                Agendar Agora no WhatsApp
+            </a>
+        </div>
+    </section>
+
+    <!-- Footer -->
+    <footer>
+        <p><strong>Studio VC Poderosa</strong></p>
+        <p>📍 Rua Parelhas, 56A — São Paulo, SP</p>
+        <p>📱 <a href="https://wa.me/5511976591193" class="whatsapp-link">WhatsApp: +55 11 97659-1193</a></p>
+        <p>&copy; 2026 Studio VC Poderosa. Todos os direitos reservados.</p>
+    </footer>
+</body>
+</html>
